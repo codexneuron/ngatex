@@ -1,0 +1,43 @@
+# Binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+/ngatex
+/ngatex-mcp
+/bin/
+/dist/
+
+# Local runtime state, databases, and backups
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.pid
+*.log
+
+# Local configuration overrides and secrets (keep configs/config.yaml tracked)
+/config.yaml
+/config.json
+*.local.yaml
+*.local.json
+.env
+.env.*
+
+# Internal agent workspace & build notes
+.agents/
+NGateX_Agent_Build_Guide.md
+NGatex_Project_Specification.md
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

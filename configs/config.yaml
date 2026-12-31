@@ -1,0 +1,62 @@
+# NGateX — Example Configuration
+#
+# This is the default configuration file for the NGateX API Gateway.
+# All values shown are the built-in defaults unless noted otherwise.
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 8080
+  # admin_port: 8081  # Management UI / API port (optional, defaults to server port + /_admin/)
+
+# Database settings
+database:
+  driver: "sqlite"                    # sqlite | postgres | mysql | mssql
+  dsn: "ngatex.db"                    # Connection string or file path
+
+# Cache settings
+cache:
+  driver: "memory"                    # memory | redis
+  # redis_url: "redis://localhost:6379"
+
+# Logging settings
+logging:
+  level: "info"                       # debug | info | warn | error
+  format: "json"                      # json | text
+
+# Routes
+routes:
+  - id: "example-api"
+    path: "/api/v1/*"
+    methods: ["GET", "POST", "PUT", "DELETE"]
+    upstream: "http://localhost:9090"
+    strip_prefix: false
+    manage_redirects: false           # Rewrite redirects from upstream to match gateway host/proto
+
+# Service discovery
+# discovery:
+#   driver: "static"                  # static | consul | kubernetes | etcd
+
+# Features
+# features:
+#   rate_limit:
+#     enabled: true
+#     requests_per_second: 100
+#     burst: 200
+#   circuit_breaker:
+#     enabled: false
+#     threshold: 5
+#     timeout: 30s
+#   cors:
+#     enabled: true
+#     allowed_origins: ["*"]
+#   compression:
+#     enabled: true
+#     min_length: 1024
+
+# TLS / Certificates
+# tls:
+#   enabled: false
+#   cert_file: ""
+#   key_file: ""
+#   auto_cert: false                  # Enable automatic Let's Encrypt
