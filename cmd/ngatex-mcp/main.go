@@ -13,6 +13,8 @@ import (
 	"github.com/saim-sahabir/ngatex/pkg/client"
 )
 
+var version = "0.1.0"
+
 func main() {
 	transport := flag.String("transport", "stdio", "MCP transport protocol: 'stdio' or 'sse'")
 	port := flag.Int("port", 8082, "Port for SSE transport")
@@ -49,7 +51,7 @@ func main() {
 	srv := mcp_server.NewServer(mcp_server.ServerConfig{
 		Client:       apiClient,
 		ServerName:   "ngatex-mcp",
-		Version:      "0.1.0",
+		Version:      version,
 		Logger:       logger,
 		RequiresAuth: requireAuth,
 	})

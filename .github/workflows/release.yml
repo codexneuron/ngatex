@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Verify tests
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Build cross-platform archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME}"
+          CLEAN_VERSION="${VERSION#v}"
+          mkdir -p dist
+
+          TARGETS=(
+            "linux/amd64"
+            "linux/arm64"
+            "darwin/amd64"
+            "darwin/arm64"
+            "windows/amd64"
+          )
+
+          for target in "${TARGETS[@]}"; do
+            GOOS="${target%/*}"
+            GOARCH="${target#*/}"
+            EXT=""
+            if [ "$GOOS" = "windows" ]; then
+              EXT=".exe"
+            fi
+
+            STAGE="dist/ngatex_${VERSION}_${GOOS}_${GOARCH}"
+            mkdir -p "$STAGE/configs"
+
+            echo "Building for ${GOOS}/${GOARCH}..."
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+              -trimpath \
+              -ldflags="-s -w -X github.com/saim-sahabir/ngatex/internal/cli.Version=${VERSION}" \
+              -o "${STAGE}/ngatex${EXT}" \
+              ./cmd/ngatex
+
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+              -trimpath \
+              -ldflags="-s -w -X main.version=${CLEAN_VERSION}" \
+              -o "${STAGE}/ngatex-mcp${EXT}" \
+              ./cmd/ngatex-mcp
+
+            cp configs/config.yaml "${STAGE}/configs/config.yaml"
+            cp README.md LICENSE "${STAGE}/"
+
+            if [ "$GOOS" = "windows" ]; then
+              (cd dist && zip -r "ngatex_${VERSION}_${GOOS}_${GOARCH}.zip" "ngatex_${VERSION}_${GOOS}_${GOARCH}")
+            else
+              tar -C dist -czf "dist/ngatex_${VERSION}_${GOOS}_${GOARCH}.tar.gz" "ngatex_${VERSION}_${GOOS}_${GOARCH}"
+            fi
+
+            rm -rf "$STAGE"
+          done
+
+          (cd dist && sha256sum *.tar.gz *.zip > checksums.txt)
+          ls -lh dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "NGateX ${GITHUB_REF_NAME}" \
+            --generate-notes

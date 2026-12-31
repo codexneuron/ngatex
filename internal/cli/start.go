@@ -77,7 +77,7 @@ var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Print the NGateX version",
 	Run: func(cmd *cobra.Command, args []string) {
-		cmd.Println("NGateX v0.1.0-dev")
+		cmd.Printf("NGateX %s\n", Version)
 	},
 }
 
