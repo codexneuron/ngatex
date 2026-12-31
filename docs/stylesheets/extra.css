@@ -103,6 +103,11 @@
   color: #94a3b8 !important;
 }
 
+.md-search__icon,
+.md-search__options > .md-icon {
+  color: #94a3b8 !important;
+}
+
 /* ── Typography & Headings ──────────────────────────────────────────── */
 .md-typeset h1,
 .md-typeset h2,
