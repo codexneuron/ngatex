@@ -1,9 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="NGateX — Self-Hosted API Gateway in Go" width="100%" />
+<img src="docs/assets/logo.png" alt="NGateX Logo" width="180" />
 
-<br />
-<br />
+<h1>NGateX</h1>
 
 [![CI](https://github.com/saim-sahabir/ngatex/actions/workflows/ci.yml/badge.svg)](https://github.com/saim-sahabir/ngatex/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/saim-sahabir/ngatex?color=0ea5e9&label=release)](https://github.com/saim-sahabir/ngatex/releases)
