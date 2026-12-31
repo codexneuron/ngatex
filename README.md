@@ -95,6 +95,24 @@ The Management UI is compiled directly into the `ngatex` binary with offline ass
       <sub>Centralized JWT, API Key, OAuth2 Introspection, and mTLS configuration with RBAC enforcement.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/dashboard-light.png">
+        <img src="docs/screenshots/dashboard-light.png" alt="System Dashboard (Light Mode)" width="100%" />
+      </a>
+      <br />
+      <strong>Dashboard &mdash; Light Mode</strong><br />
+      <sub>Clean daytime palette with instant dark/light theme switching and zero external CDN assets.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/routes-light.png">
+        <img src="docs/screenshots/routes-light.png" alt="Route Rules (Light Mode)" width="100%" />
+      </a>
+      <br />
+      <strong>Route Rules &mdash; Light Mode</strong><br />
+      <sub>High-contrast method badges, search filters, and live route management in light theme.</sub>
+    </td>
+  </tr>
 </table>
 
 ---
