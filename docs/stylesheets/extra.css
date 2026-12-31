@@ -117,3 +117,47 @@
   opacity: 0.78;
   text-align: center;
 }
+
+/* Platform Download Cards */
+.ngx-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.75rem;
+}
+
+.ngx-dl-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: var(--md-code-bg-color);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ngx-dl-card:hover {
+  border-color: var(--md-accent-fg-color);
+  transform: translateY(-2px);
+}
+
+.ngx-dl-os {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.ngx-dl-arch {
+  font-size: 0.75rem;
+  font-family: var(--md-code-font-family);
+  opacity: 0.72;
+  margin-bottom: 0.85rem;
+}
+
+.ngx-dl-card .md-button {
+  width: 100%;
+  text-align: center;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+}

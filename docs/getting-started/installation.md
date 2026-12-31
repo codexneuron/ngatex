@@ -1,32 +1,89 @@
-# Installation
+# Installation & Downloads
 
-NGateX is distributed as a self-contained static binary (`CGO_ENABLED=0`) with the CLI, gateway server, embedded Web Management Console, and MCP server compiled in. No external database, cache, or runtime is required by default.
+NGateX is distributed as a self-contained static binary (`CGO_ENABLED=0`) with the CLI, gateway server, embedded Web Management Console, and built-in MCP server compiled in. We also publish a dedicated standalone **`ngatex-mcp`** executable for lightweight MCP client deployments.
 
 ---
 
-## Prebuilt Binaries (Recommended)
+## Direct Executable Downloads
 
-Download the latest release archive for your platform from the [GitHub Releases](https://github.com/saim-sahabir/ngatex/releases) page. Each archive contains:
+All buttons below link directly to the **latest** GitHub Release binaries.
 
-- `ngatex` (or `ngatex.exe`) — Main API Gateway, CLI, Web UI, and built-in MCP server
-- `ngatex-mcp` (or `ngatex-mcp.exe`) — Standalone MCP server binary
-- `configs/config.yaml` — Annotated starter configuration
-- `README.md` & `LICENSE`
+### NGateX Gateway & CLI (`ngatex`)
+
+<div class="ngx-dl-grid" markdown="1">
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Windows (x64)</div>
+<div class="ngx-dl-arch">ngatex-windows-amd64.exe</div>
+[Download Executable](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-windows-amd64.exe){ .md-button .md-button--primary }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Linux (x64)</div>
+<div class="ngx-dl-arch">ngatex-linux-amd64</div>
+[Download Executable](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-linux-amd64){ .md-button .md-button--primary }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Linux (ARM64)</div>
+<div class="ngx-dl-arch">ngatex-linux-arm64</div>
+[Download Executable](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-linux-arm64){ .md-button .md-button--primary }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">macOS (Apple Silicon)</div>
+<div class="ngx-dl-arch">ngatex-darwin-arm64</div>
+[Download Executable](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-darwin-arm64){ .md-button .md-button--primary }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">macOS (Intel)</div>
+<div class="ngx-dl-arch">ngatex-darwin-amd64</div>
+[Download Executable](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-darwin-amd64){ .md-button .md-button--primary }
+</div>
+</div>
+
+### Standalone MCP Server (`ngatex-mcp`)
+
+<div class="ngx-dl-grid" markdown="1">
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Windows (x64)</div>
+<div class="ngx-dl-arch">ngatex-mcp-windows-amd64.exe</div>
+[Download MCP .exe](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-windows-amd64.exe){ .md-button }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Linux (x64)</div>
+<div class="ngx-dl-arch">ngatex-mcp-linux-amd64</div>
+[Download MCP Binary](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-linux-amd64){ .md-button }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">Linux (ARM64)</div>
+<div class="ngx-dl-arch">ngatex-mcp-linux-arm64</div>
+[Download MCP Binary](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-linux-arm64){ .md-button }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">macOS (Apple Silicon)</div>
+<div class="ngx-dl-arch">ngatex-mcp-darwin-arm64</div>
+[Download MCP Binary](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-darwin-arm64){ .md-button }
+</div>
+<div class="ngx-dl-card" markdown="1">
+<div class="ngx-dl-os">macOS (Intel)</div>
+<div class="ngx-dl-arch">ngatex-mcp-darwin-amd64</div>
+[Download MCP Binary](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-darwin-amd64){ .md-button }
+</div>
+</div>
+
+!!! note "Checksums & Full Archives"
+    Verify downloaded files against [`checksums.txt`](https://github.com/saim-sahabir/ngatex/releases/latest/download/checksums.txt), or browse full `.tar.gz` / `.zip` bundles (which include both binaries and starter `configs/config.yaml`) on the [GitHub Releases](https://github.com/saim-sahabir/ngatex/releases/latest) page.
+
+---
+
+## Command-Line Installation
 
 === "Linux (amd64 / arm64)"
 
     ```bash
-    # Replace v0.1.0 and linux_amd64 (or linux_arm64) as needed
-    curl -LO https://github.com/saim-sahabir/ngatex/releases/download/v0.1.0/ngatex_v0.1.0_linux_amd64.tar.gz
-    curl -LO https://github.com/saim-sahabir/ngatex/releases/download/v0.1.0/checksums.txt
+    # Download latest NGateX & MCP binaries (swap amd64 for arm64 on ARM servers)
+    curl -fLo ngatex https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-linux-amd64
+    curl -fLo ngatex-mcp https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-linux-amd64
 
-    # Verify checksum
-    sha256sum -c checksums.txt --ignore-missing
-
-    # Extract and install
-    tar -xzf ngatex_v0.1.0_linux_amd64.tar.gz
-    sudo mv ngatex_v0.1.0_linux_amd64/ngatex /usr/local/bin/
-    sudo mv ngatex_v0.1.0_linux_amd64/ngatex-mcp /usr/local/bin/
+    chmod +x ngatex ngatex-mcp
+    sudo mv ngatex ngatex-mcp /usr/local/bin/
 
     ngatex version
     ```
@@ -34,12 +91,12 @@ Download the latest release archive for your platform from the [GitHub Releases]
 === "macOS (Apple Silicon / Intel)"
 
     ```bash
-    # Use darwin_arm64 for Apple Silicon or darwin_amd64 for Intel
-    curl -LO https://github.com/saim-sahabir/ngatex/releases/download/v0.1.0/ngatex_v0.1.0_darwin_arm64.tar.gz
-    tar -xzf ngatex_v0.1.0_darwin_arm64.tar.gz
+    # Use darwin-arm64 for Apple Silicon or darwin-amd64 for Intel
+    curl -fLo ngatex https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-darwin-arm64
+    curl -fLo ngatex-mcp https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-darwin-arm64
 
-    sudo mv ngatex_v0.1.0_darwin_arm64/ngatex /usr/local/bin/
-    sudo mv ngatex_v0.1.0_darwin_arm64/ngatex-mcp /usr/local/bin/
+    chmod +x ngatex ngatex-mcp
+    sudo mv ngatex ngatex-mcp /usr/local/bin/
 
     ngatex version
     ```
@@ -47,12 +104,17 @@ Download the latest release archive for your platform from the [GitHub Releases]
 === "Windows (PowerShell)"
 
     ```powershell
-    Invoke-WebRequest `
-      -Uri "https://github.com/saim-sahabir/ngatex/releases/download/v0.1.0/ngatex_v0.1.0_windows_amd64.zip" `
-      -OutFile "ngatex.zip"
+    New-Item -ItemType Directory -Force -Path "C:\NGateX" | Out-Null
 
-    Expand-Archive -Path "ngatex.zip" -DestinationPath "C:\NGateX" -Force
-    C:\NGateX\ngatex_v0.1.0_windows_amd64\ngatex.exe version
+    Invoke-WebRequest `
+      -Uri "https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-windows-amd64.exe" `
+      -OutFile "C:\NGateX\ngatex.exe"
+
+    Invoke-WebRequest `
+      -Uri "https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-windows-amd64.exe" `
+      -OutFile "C:\NGateX\ngatex-mcp.exe"
+
+    C:\NGateX\ngatex.exe version
     ```
 
 ---
@@ -65,7 +127,7 @@ If you have **Go 1.24+** installed:
 # Install the main gateway + CLI binary
 go install github.com/saim-sahabir/ngatex/cmd/ngatex@latest
 
-# (Optional) Install the standalone MCP server binary
+# Install the standalone MCP server binary
 go install github.com/saim-sahabir/ngatex/cmd/ngatex-mcp@latest
 ```
 
@@ -90,11 +152,11 @@ go test ./...
 
 # Build static binaries
 CGO_ENABLED=0 go build -trimpath \
-  -ldflags="-s -w -X github.com/saim-sahabir/ngatex/internal/cli.Version=v0.1.0" \
+  -ldflags="-s -w -X github.com/saim-sahabir/ngatex/internal/cli.Version=v0.2.0" \
   -o ngatex ./cmd/ngatex
 
 CGO_ENABLED=0 go build -trimpath \
-  -ldflags="-s -w -X main.version=0.1.0" \
+  -ldflags="-s -w -X main.version=0.2.0" \
   -o ngatex-mcp ./cmd/ngatex-mcp
 ```
 

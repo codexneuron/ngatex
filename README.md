@@ -120,9 +120,17 @@ The Management UI is compiled directly into the `ngatex` binary with offline ass
 
 ## Quick Start
 
-### Option 1 — Download Prebuilt Binaries
+### Option 1 — Direct Executable Downloads
 
-Download the latest archive for Linux, macOS, or Windows from the [**GitHub Releases**](https://github.com/saim-sahabir/ngatex/releases) page, extract it, and run:
+Download the latest standalone executable for your platform (no archive extraction required), or browse full `.tar.gz`/`.zip` bundles and `checksums.txt` on [**GitHub Releases**](https://github.com/saim-sahabir/ngatex/releases/latest):
+
+| Platform | NGateX Gateway & CLI (`ngatex`) | Standalone MCP Server (`ngatex-mcp`) |
+| :--- | :--- | :--- |
+| **Windows (x64)** | [Download `ngatex-windows-amd64.exe`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-windows-amd64.exe) | [Download `ngatex-mcp-windows-amd64.exe`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-windows-amd64.exe) |
+| **Linux (x64)** | [Download `ngatex-linux-amd64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-linux-amd64) | [Download `ngatex-mcp-linux-amd64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-linux-amd64) |
+| **Linux (ARM64)** | [Download `ngatex-linux-arm64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-linux-arm64) | [Download `ngatex-mcp-linux-arm64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-linux-arm64) |
+| **macOS (Apple Silicon)** | [Download `ngatex-darwin-arm64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-darwin-arm64) | [Download `ngatex-mcp-darwin-arm64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-darwin-arm64) |
+| **macOS (Intel)** | [Download `ngatex-darwin-amd64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-darwin-amd64) | [Download `ngatex-mcp-darwin-amd64`](https://github.com/saim-sahabir/ngatex/releases/latest/download/ngatex-mcp-darwin-amd64) |
 
 ```bash
 ./ngatex start -c configs/config.yaml

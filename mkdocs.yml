@@ -85,7 +85,7 @@ extra:
 nav:
   - Home: index.md
   - Getting Started:
-      - Installation: getting-started/installation.md
+      - Installation & Downloads: getting-started/installation.md
       - Quick Start: getting-started/quickstart.md
   - Configuration:
       - Configuration Reference: configuration/overview.md
@@ -96,7 +96,8 @@ nav:
       - Resilience & Middleware: operations/resilience.md
       - Security, Auth, RBAC & TLS: operations/security.md
       - Observability & Backups: operations/observability-and-backups.md
+  - MCP Server:
+      - Overview & Downloads: reference/mcp-server.md
   - Reference:
       - CLI Reference: reference/cli.md
       - REST Admin API: reference/rest-api.md
-      - MCP Server: reference/mcp-server.md
