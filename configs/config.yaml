@@ -54,6 +54,19 @@ routes:
 #     enabled: true
 #     min_length: 1024
 
+# Authentication
+auth:
+  jwt:
+    enabled: true
+    secret: "change-me-in-production" # IMPORTANT: Replace with a strong random secret in production
+  api_key:
+    enabled: false
+    header_name: "X-API-Key"
+  oauth2:
+    enabled: false
+  mtls:
+    enabled: false
+
 # TLS / Certificates
 # tls:
 #   enabled: false
