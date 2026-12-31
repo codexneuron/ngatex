@@ -5,6 +5,7 @@
 <h1>NGateX</h1>
 
 [![CI](https://github.com/saim-sahabir/ngatex/actions/workflows/ci.yml/badge.svg)](https://github.com/saim-sahabir/ngatex/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0284c7.svg)](https://saim-sahabir.github.io/ngatex/)
 [![Release](https://img.shields.io/github/v/release/saim-sahabir/ngatex?color=0ea5e9&label=release)](https://github.com/saim-sahabir/ngatex/releases)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/saim-sahabir/ngatex?color=00add8)](go.mod)
 [![Go Reference](https://pkg.go.dev/badge/github.com/saim-sahabir/ngatex.svg)](https://pkg.go.dev/github.com/saim-sahabir/ngatex)
@@ -17,12 +18,12 @@
 </p>
 
 <p>
+  <a href="https://saim-sahabir.github.io/ngatex/"><strong>Full Documentation</strong></a> &middot;
   <a href="#web-management-console">Screenshots</a> &middot;
   <a href="#features">Features</a> &middot;
   <a href="#quick-start">Quick Start</a> &middot;
   <a href="#architecture">Architecture</a> &middot;
   <a href="#mcp-server">MCP Server</a> &middot;
-  <a href="#configuration">Configuration</a> &middot;
   <a href="#cli--rest-admin-api">CLI &amp; API</a> &middot;
   <a href="#contributing--security">Contributing</a>
 </p>

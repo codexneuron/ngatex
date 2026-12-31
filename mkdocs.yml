@@ -1,0 +1,102 @@
+site_name: NGateX
+site_description: Lightweight, high-performance, self-hosted API Gateway written in Go with an embedded Management Console, CLI, REST Admin API, and built-in MCP server.
+site_author: Saim Sahabir
+site_url: https://saim-sahabir.github.io/ngatex/
+repo_name: saim-sahabir/ngatex
+repo_url: https://github.com/saim-sahabir/ngatex
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Saim Sahabir &middot; MIT License
+
+exclude_docs: |
+  README.md
+  MCP_INTEGRATION_GUIDE.md
+  Gradient*.png
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/saim-sahabir/ngatex
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quickstart.md
+  - Configuration:
+      - Configuration Reference: configuration/overview.md
+      - Storage, Cache & Discovery: configuration/providers.md
+  - Operations:
+      - Web Management Console: operations/web-console.md
+      - Routing & Upstreams: operations/routing-and-upstreams.md
+      - Resilience & Middleware: operations/resilience.md
+      - Security, Auth, RBAC & TLS: operations/security.md
+      - Observability & Backups: operations/observability-and-backups.md
+  - Reference:
+      - CLI Reference: reference/cli.md
+      - REST Admin API: reference/rest-api.md
+      - MCP Server: reference/mcp-server.md
