@@ -374,7 +374,7 @@ func TestMCPServer_WebHandlerAndSSE(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200 OK from WebHandler, got %d", rec.Code)
 	}
-	if !strings.Contains(rec.Body.String(), "NGateX — MCP Developer Studio") {
+	if !strings.Contains(rec.Body.String(), "NGateX — MCP Inspector") {
 		t.Errorf("expected title in WebHandler HTML, got: %s", rec.Body.String()[:200])
 	}
 

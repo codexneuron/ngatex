@@ -44,10 +44,10 @@ func GenerateTrafficDashboardApp(ctx context.Context, c *client.Client) (string,
 <body>
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
     <div>
-      <h2 style="font-size: 16px; font-weight: 800; color: white;">⚡ NGateX Live Traffic & Performance</h2>
+      <h2 style="font-size: 16px; font-weight: 800; color: white;">NGateX Live Traffic &amp; Performance</h2>
       <p style="font-size: 11px; color: #94a3b8;">Real-time latency percentiles and gateway runtime metrics</p>
     </div>
-    <button class="btn" onclick="refreshData()">🔄 Refresh App</button>
+    <button class="btn" onclick="refreshData()">Refresh</button>
   </div>
 
   <div class="grid">
@@ -144,7 +144,7 @@ func GenerateRouteVisualizerApp(ctx context.Context, c *client.Client) (string, 
 </style>
 </head>
 <body>
-  <h2>🌐 NGateX Proxy Route Topology</h2>
+  <h2>NGateX Proxy Route Topology</h2>
   <p>Visual path matchers to upstream load-balanced target mapping</p>
 
   <div class="topology" id="routes-container"></div>
@@ -167,7 +167,7 @@ func GenerateRouteVisualizerApp(ctx context.Context, c *client.Client) (string, 
         '<div style="display: flex; align-items: center;">' +
           '<span class="arrow">──►</span>' +
           '<div class="upstream-box">' +
-            '<span>🎯 ' + r.upstream + '</span>' +
+            '<span>' + r.upstream + '</span>' +
             strip +
           '</div>' +
         '</div>' +
@@ -212,7 +212,9 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
       <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #34d399;">Gateway Security Posture</div>
       <div style="font-size: 24px; font-weight: 900; color: white; margin-top: 4px;">Score: <span id="score">95</span>/100 (Strong)</div>
     </div>
-    <div style="font-size: 32px;">🛡️</div>
+    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; justify-content: center; color: #34d399;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
   </div>
 
   <div class="item">
@@ -220,7 +222,7 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
       <strong>JWT Authentication</strong>
       <div style="font-size: 11px; color: #64748b;">Enforced on all management & operational APIs</div>
     </div>
-    <span class="status-pass">✔ PASS</span>
+    <span class="status-pass">PASS</span>
   </div>
 
   <div class="item">
@@ -228,7 +230,7 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
       <strong>RBAC Role Separation</strong>
       <div style="font-size: 11px; color: #64748b;">SuperAdmin, Admin, Operator, Viewer access tiers</div>
     </div>
-    <span class="status-pass">✔ PASS</span>
+    <span class="status-pass">PASS</span>
   </div>
 
   <div class="item">
@@ -236,7 +238,7 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
       <strong>Audit Logging</strong>
       <div style="font-size: 11px; color: #64748b;">All administrative and configuration changes tracked</div>
     </div>
-    <span class="status-pass">✔ PASS</span>
+    <span class="status-pass">PASS</span>
   </div>
 
   <div class="item">
@@ -244,7 +246,7 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
       <strong>TLS Encryption</strong>
       <div style="font-size: 11px; color: #64748b;">HTTPS certificates status on listening ports</div>
     </div>
-    <span class="status-warn" id="tls-status">● OPTIONAL</span>
+    <span class="status-warn" id="tls-status">OPTIONAL</span>
   </div>
 
 <script>
@@ -254,7 +256,7 @@ func GenerateSecurityAuditorApp(ctx context.Context, c *client.Client) (string, 
   const users = %s || [];
 
   if (certs && certs.enabled) {
-    document.getElementById('tls-status').textContent = '✔ PASS';
+    document.getElementById('tls-status').textContent = 'PASS';
     document.getElementById('tls-status').className = 'status-pass';
   }
 </script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NGateX — Initialize Gateway</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%230B1220'/%3E%3Crect x='17' y='16' width='6' height='32' rx='1.5' fill='%23F8FAFC'/%3E%3Crect x='41' y='16' width='6' height='32' rx='1.5' fill='%23F8FAFC'/%3E%3Cpath d='M20 20L44 44' stroke='%2338BDF8' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='44' cy='44' r='3.5' fill='%2314B8A6'/%3E%3C/svg%3E">
     <meta name="description" content="NGateX setup wizard.">
 
     <!-- Offline Local Embedded Scripts -->
@@ -44,11 +45,25 @@
     <!-- SETUP WIZARD CONTAINER -->
     <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6" x-cloak>
         <div class="text-center space-y-2">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-500/30 mb-2">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <div class="inline-flex items-center justify-center w-14 h-14 mb-2">
+                <svg class="w-14 h-14 shadow-md rounded-2xl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NGateX">
+                    <defs>
+                        <linearGradient id="ngx-setup-conduit" x1="20" y1="18" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="100%" stop-color="#14B8A6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#0B1220"/>
+                    <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="#1E293B" stroke-width="2.5"/>
+                    <rect x="17" y="16" width="6" height="32" rx="1.5" fill="#F8FAFC"/>
+                    <rect x="41" y="16" width="6" height="32" rx="1.5" fill="#F8FAFC"/>
+                    <path d="M20 20L44 44" stroke="url(#ngx-setup-conduit)" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="3.5" fill="#38BDF8"/>
+                    <circle cx="44" cy="44" r="3.5" fill="#14B8A6"/>
+                </svg>
             </div>
-            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Welcome to NGateX</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Initialize your gateway administrator account</p>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Initialize NGateX</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Create your initial gateway administrator account</p>
         </div>
 
         <form @submit.prevent="submitSetup()" class="space-y-4">
@@ -69,8 +84,8 @@
                 <input type="password" x-model="setupForm.confirmPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             </div>
 
-            <button type="submit" class="w-full py-3 px-4 bg-gradient-to-r from-brand-500 to-indigo-600 text-white font-semibold rounded-xl text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 transition-all">
-                Complete Setup & Start Gateway
+            <button type="submit" class="w-full py-2.5 px-4 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl text-sm shadow-sm transition-colors">
+                Complete Setup
             </button>
         </form>
     </div>

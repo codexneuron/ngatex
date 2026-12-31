@@ -10,22 +10,22 @@
 [![Go Version](https://img.shields.io/github/go-mod/go-version/saim-sahabir/ngatex?color=00add8)](go.mod)
 [![Go Reference](https://pkg.go.dev/badge/github.com/saim-sahabir/ngatex.svg)](https://pkg.go.dev/github.com/saim-sahabir/ngatex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
-[![MCP Ready](https://img.shields.io/badge/MCP-AI%20Ready-6366f1.svg)](docs/MCP_INTEGRATION_GUIDE.md)
+[![MCP](https://img.shields.io/badge/Protocol-MCP-14b8a6.svg)](docs/MCP_INTEGRATION_GUIDE.md)
 
 <p>
   <strong>A lightweight, high-performance, self-hosted API Gateway written in Go.</strong><br />
-  Ships as a single binary with zero external dependencies by default, an embedded Dark-Mode Management Console, full-parity CLI, REST Admin API, and a built-in Model Context Protocol (MCP) server for AI-assisted operations.
+  Ships as a single binary with zero external dependencies by default, an embedded Management Console, full-parity CLI, REST Admin API, and a built-in Model Context Protocol (MCP) server.
 </p>
 
 <p>
-  <a href="#-web-management-console">Screenshots</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-ai-operations-mcp-server">MCP Server</a> •
-  <a href="#-configuration">Configuration</a> •
-  <a href="#-cli--rest-admin-api">CLI &amp; API</a> •
-  <a href="#-contributing">Contributing</a>
+  <a href="#web-management-console">Screenshots</a> &middot;
+  <a href="#features">Features</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#architecture">Architecture</a> &middot;
+  <a href="#mcp-server">MCP Server</a> &middot;
+  <a href="#configuration">Configuration</a> &middot;
+  <a href="#cli--rest-admin-api">CLI &amp; API</a> &middot;
+  <a href="#contributing--security">Contributing</a>
 </p>
 
 </div>
@@ -35,27 +35,27 @@
 <div align="center">
   <img src="docs/screenshots/dashboard.png" alt="NGateX System Dashboard" width="100%" />
   <br />
-  <sub><strong>NGateX Management Console</strong> — Real-time system overview, active gateway routes, upstream pools, and quick actions embedded directly inside the Go binary.</sub>
+  <sub><strong>NGateX Management Console</strong> &mdash; Real-time system overview, active gateway routes, upstream pools, and quick actions embedded directly inside the Go binary.</sub>
 </div>
 
 ---
 
-## ✨ Features
+## Features
 
 | Category | Capabilities |
 | :--- | :--- |
 | **Zero-Friction Deployment** | Single self-contained binary (`CGO_ENABLED=0`), embedded SQLite storage, embedded Web UI (zero CDN dependencies), and in-memory cache out of the box. |
 | **Multi-Protocol Proxy** | HTTP/1.1, HTTP/2, HTTP/3, WebSocket, gRPC, and FastCGI reverse proxy with path prefix matching, prefix stripping, API versioning, and redirect rewriting. |
-| **Traffic & Resilience** | Hot-toggleable feature pipeline: **Rate Limiting**, **Circuit Breakers**, **Retries**, **Timeouts**, **CORS**, **Compression**, and **Request/Response Transforms**. |
+| **Traffic & Resilience** | Hot-toggleable middleware pipeline: **Rate Limiting**, **Circuit Breakers**, **Retries**, **Timeouts**, **CORS**, **Compression**, and **Request/Response Transforms**. |
 | **Enterprise Security** | **JWT** validation, **API Keys**, **OAuth2** introspection, **mTLS** client certificates, automatic **Let's Encrypt** TLS, 3-tier & custom **RBAC**, and full mutation **Audit Logging**. |
-| **4-Surface Parity** | Manage everything identically via **YAML/JSON Config** (hot-reloaded), **Web Dashboard**, **`ngatex` CLI**, **REST Admin API**, or **MCP Server**. |
+| **Full-Surface Parity** | Manage everything consistently via **YAML/JSON Config** (hot-reloaded), **Web Dashboard**, **`ngatex` CLI**, **REST Admin API**, or **MCP Server**. |
 | **Observability** | Built-in **Prometheus** metrics, **OpenTelemetry** distributed tracing, structured JSON logging, traffic analytics, and live gateway health diagnostics. |
-| **Pluggable Providers** | Swap defaults behind clean Go interfaces: **SQLite** → PostgreSQL / MySQL / SQL Server; **In-Memory** → Redis; **Static** → Consul / Kubernetes discovery. |
-| **AI-Native Operations** | Built-in **Model Context Protocol (MCP)** server exposing 40+ tools, live URI resources, and operational prompts over `stdio` or `SSE`. |
+| **Pluggable Providers** | Swap defaults behind clean Go interfaces: **SQLite** to PostgreSQL / MySQL / SQL Server; **In-Memory** to Redis; **Static** to Consul / Kubernetes discovery. |
+| **MCP Automation** | Built-in **Model Context Protocol (MCP)** server exposing 38+ tools, live URI resources, and diagnostic prompts over `stdio` or `SSE`. |
 
 ---
 
-## 🖥️ Web Management Console
+## Web Management Console
 
 The Management UI is compiled directly into the `ngatex` binary with offline assets, light/dark themes, command palette (`Ctrl+K`), multi-workspace switching, and live configuration sync.
 
@@ -100,9 +100,9 @@ The Management UI is compiled directly into the `ngatex` binary with offline ass
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### Option 1 — Download Prebuilt Binaries (Recommended)
+### Option 1 — Download Prebuilt Binaries
 
 Download the latest archive for Linux, macOS, or Windows from the [**GitHub Releases**](https://github.com/saim-sahabir/ngatex/releases) page, extract it, and run:
 
@@ -142,7 +142,7 @@ On first launch, visit `http://localhost:8081` to complete the guided initial ad
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -155,7 +155,7 @@ flowchart LR
 
     UI["Embedded Web UI"] <--> AdminAPI["REST Admin API (uiapi)"]
     CLI["ngatex CLI"] <--> AdminAPI
-    MCP["MCP Server (AI Agents)"] <--> AdminAPI
+    MCP["MCP Server"] <--> AdminAPI
     AdminAPI <--> Store["Storage Provider<br/>SQLite · Postgres · MySQL · MSSQL"]
     AdminAPI <--> Cache["Cache Provider<br/>In-Memory · Redis"]
 ```
@@ -172,23 +172,23 @@ flowchart LR
 
 ---
 
-## 🤖 AI Operations (MCP Server)
+## MCP Server
 
-NGateX includes a built-in **[Model Context Protocol (MCP)](https://modelcontextprotocol.io/)** server so AI assistants (Claude Desktop, Cursor, or custom agents) can safely inspect traffic, configure routes, tune circuit breakers, and audit security policies in natural language—protected by JWT authentication and RBAC.
+NGateX includes a built-in **[Model Context Protocol (MCP)](https://modelcontextprotocol.io/)** server so compatible clients (Claude Desktop, Cursor, or custom automation agents) can inspect traffic, manage routes, tune circuit breakers, and audit security policies over JSON-RPC 2.0—protected by JWT authentication and RBAC.
 
 ```bash
-# Run over stdio (local desktop AI clients)
+# Run over stdio (local desktop clients)
 ./ngatex mcp
 
-# Run over SSE (remote AI agents)
+# Run over SSE (remote clients)
 ./ngatex mcp --transport sse --port 8082
 ```
 
-📖 See the complete **[MCP Integration Guide](docs/MCP_INTEGRATION_GUIDE.md)** for client setup snippets, all 40+ MCP tools, live context resources, and pre-built diagnostic prompts.
+See the full **[MCP Integration Guide](docs/MCP_INTEGRATION_GUIDE.md)** for client setup snippets, tool references, live context resources, and pre-built diagnostic prompts.
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 NGateX uses a **4-tier configuration resolution** model (highest to lowest precedence):
 
@@ -201,7 +201,7 @@ NGateX uses a **4-tier configuration resolution** model (highest to lowest prece
 
 ---
 
-## 💻 CLI & REST Admin API
+## CLI & REST Admin API
 
 ### REST Admin API
 
@@ -219,7 +219,7 @@ NGateX uses a **4-tier configuration resolution** model (highest to lowest prece
 | `GET` | `/api/v1/audit` | Query RBAC & mutation audit logs |
 
 <details>
-<summary><strong>View Full CLI Command Reference (23 commands)</strong></summary>
+<summary><strong>View Full CLI Command Reference (24 commands)</strong></summary>
 
 ```text
 ngatex start           Start the gateway server
@@ -252,7 +252,7 @@ ngatex mcp             Launch the built-in MCP server (stdio / SSE)
 
 ---
 
-## 🧪 Development & Testing
+## Development & Testing
 
 ```bash
 # Run the full test suite
@@ -268,13 +268,13 @@ go build -ldflags="-s -w -X main.version=0.1.0" -o ngatex-mcp ./cmd/ngatex-mcp
 
 ---
 
-## 🤝 Contributing & Security
+## Contributing & Security
 
-- **Contributing:** Pull requests, bug reports, and feature ideas are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+- **Contributing:** Pull requests, bug reports, and feature ideas are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 - **Security:** Please report security vulnerabilities privately via GitHub Security Advisories as described in [SECURITY.md](SECURITY.md).
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
